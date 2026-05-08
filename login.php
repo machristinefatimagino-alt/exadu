@@ -15,7 +15,7 @@ if (isset($_POST['login'])) {
 
         if (password_verify($password, $row['password'])) {
 
-            // Set session name based on role so admin and user sessions can coexist in the same browser
+            // Set session name based on role so admin and user sessions 
             if ($row['role'] === 'admin') {
                 session_name('ADMINSESSID');
             } else {
