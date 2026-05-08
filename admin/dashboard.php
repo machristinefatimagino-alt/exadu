@@ -9,7 +9,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
 }
 
 require_once __DIR__ . '/../config/db.php';
-// Ensure predictions table exists (safe to run)
+
+// Ensure predictions table exists
 $create_sql = "CREATE TABLE IF NOT EXISTS predictions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NULL,
@@ -43,7 +44,7 @@ try {
         }
     }
 } catch (Exception $e) {
-    // ignore
+ 
 }
 
 $pass_count = 0;
@@ -58,7 +59,7 @@ $active_today = 0;
 $res = $conn->query("SELECT COUNT(DISTINCT user_id) AS c FROM predictions WHERE DATE(created_at) = CURDATE()");
 if ($res) { $row = $res->fetch_assoc(); $active_today = intval($row['c']); }
 
-// Recent predictions preview (safe even if prediction column missing)
+// Recent predictions preview 
 $recent = [];
 $rres = $conn->query("SELECT * FROM predictions ORDER BY created_at DESC LIMIT 10");
 if ($rres) {
